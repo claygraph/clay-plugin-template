@@ -14,7 +14,7 @@ public:
         host_ = &host;
 
         clay::ext::CommandSpec ping;
-        ping.id = "acme.command-extension.ping";
+        ping.id = "acme.my-extension.ping";
         ping.name = "Acme Ping";
         ping.description = "Returns extension status and invocation counter (preserved across hot-reload).";
         ping.category = "Extensions";
@@ -33,7 +33,7 @@ public:
         if (!commands_.Register(host, std::move(ping), error))
             return false;
 
-        host.LogInfo("Acme Command Extension initialized.");
+        host.LogInfo("My Clay Graph Extension initialized.");
         return true;
     }
 

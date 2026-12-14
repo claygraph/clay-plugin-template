@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "id": "acme.command-extension",
+  "id": "acme.my-extension",
   "version": "1.0.0",
-  "displayName": "Acme Command Extension",
+  "displayName": "My Clay Graph Extension",
   "description": "Minimal hot-reloadable C++20 extension registering an undoable native command.",
   "license": "MIT",
   "hostAbi": {
