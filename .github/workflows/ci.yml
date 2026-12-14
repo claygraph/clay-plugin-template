@@ -1,0 +1,26 @@
+name: Build and Validate Extension
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: claygraph/actions/build-plugin@main
+        with:
+          plugin-dir: "."
+          sdk-ref: main
+
+      - uses: claygraph/actions/validate-plugin@main
+        with:
+          plugin-dir: "."
